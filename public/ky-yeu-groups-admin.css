@@ -1,1 +1,7 @@
 .group-editor{display:grid;grid-template-columns:minmax(220px,1fr) 110px auto auto;gap:10px;align-items:end;border:1px solid var(--line);border-radius:9px;padding:12px;margin-top:12px;background:#fff}.group-editor label{display:grid;gap:5px;color:var(--muted);font-size:13px}.group-editor small{grid-column:1/-1;color:var(--muted)}@media(max-width:560px){.group-editor{grid-template-columns:1fr 90px}.group-editor small{grid-column:1/-1}}
+
+@media(min-width:851px){.group-editor{grid-template-columns:minmax(145px,1fr) 85px minmax(120px,1fr) auto auto}}
+@media(max-width:850px){.group-editor{grid-template-columns:repeat(2,minmax(0,1fr))}.group-editor label:first-child{grid-column:1/-1}}
+#cover-form label{display:grid;gap:6px;margin:12px 0}
+#cover-form input{max-width:420px}
+#cover-status{margin-inline-start:8px}

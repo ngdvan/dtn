@@ -227,6 +227,7 @@ CREATE TABLE IF NOT EXISTS yearbook_terms (
   end_year SMALLINT UNSIGNED NOT NULL,
   title VARCHAR(180) NOT NULL,
   introduction TEXT,
+  cover_stored_name VARCHAR(255),
   sort_order INT NOT NULL DEFAULT 0,
   is_published BOOLEAN NOT NULL DEFAULT FALSE,
   updated_by INT UNSIGNED,
@@ -239,6 +240,7 @@ CREATE TABLE IF NOT EXISTS yearbook_terms (
 CREATE TABLE IF NOT EXISTS yearbook_groups (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   term_id INT UNSIGNED NOT NULL,
+  school_year SMALLINT UNSIGNED,
   name VARCHAR(180) NOT NULL,
   sort_order INT NOT NULL DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -250,8 +252,9 @@ CREATE TABLE IF NOT EXISTS yearbook_groups (
 CREATE TABLE IF NOT EXISTS yearbook_people (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   term_id INT UNSIGNED NOT NULL,
+  school_year SMALLINT UNSIGNED,
   group_id INT UNSIGNED,
-  role ENUM('secretary','deputy_secretary','committee_member','student_association_president','group_member') NOT NULL,
+  role ENUM('secretary','deputy_secretary','committee_member','student_association_president','group_member','group_chair','group_deputy_chair','group_committee_member') NOT NULL,
   name VARCHAR(180) NOT NULL,
   academic_title VARCHAR(180),
   biography TEXT,

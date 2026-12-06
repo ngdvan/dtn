@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Quản trị kỷ yếu SEEE</title>
-  <link rel="stylesheet" href="/ky-yeu-admin.css?v=2.6.0">
-  <link rel="stylesheet" href="/ky-yeu-groups-admin.css?v=2.6.0">
+  <link rel="stylesheet" href="/ky-yeu-admin.css?v=2.7.0">
+  <link rel="stylesheet" href="/ky-yeu-groups-admin.css?v=2.7.0">
 </head>
 <body>
   <header class="admin-header">
@@ -32,8 +32,16 @@
           </div>
           <button class="primary" type="submit">Lưu nhiệm kỳ</button>
         </form>
+        <form id="cover-form" class="card">
+          <div class="card-heading"><h2 data-en="Term cover photo">Ảnh mở đầu nhiệm kỳ</h2></div>
+          <label><span data-en="Group or major-event photo (JPG, PNG, or WebP, up to 3 MB)">Ảnh tập thể hoặc sự kiện lớn (JPG, PNG hoặc WebP, tối đa 3 MB)</span>
+            <input name="cover" type="file" accept="image/jpeg,image/png,image/webp" required>
+          </label>
+          <button class="primary" type="submit" data-en="Upload cover photo">Tải ảnh mở đầu</button>
+          <small id="cover-status"></small>
+        </form>
         <section class="card">
-          <div class="card-heading"><div><h2>Các ban/nhóm theo nhiệm kỳ</h2><small>Tên và số lượng thành viên có thể thay đổi theo từng thời kỳ.</small></div><button id="add-group" type="button">+ Thêm ban/nhóm</button></div>
+          <div class="card-heading"><div><h2 data-en="Term groups">Các ban/nhóm theo nhiệm kỳ</h2><small data-en="Leave the school year blank for term-wide entries. Members of a year-specific group follow that group’s school year.">Để trống năm học nếu áp dụng cho cả nhiệm kỳ. Thành viên của ban/nhóm theo năm học sẽ theo năm học của nhóm.</small></div><button id="add-group" type="button">+ Thêm ban/nhóm</button></div>
           <div id="groups-list"></div>
         </section>
         <section class="card">
@@ -47,6 +55,6 @@
       </section>
     </section>
   </main>
-  <script src="/ky-yeu-admin.js?v=2.6.0" defer></script>
+  <script src="/ky-yeu-admin.js?v=2.7.0" defer></script>
 </body>
 </html>
