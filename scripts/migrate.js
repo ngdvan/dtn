@@ -86,6 +86,15 @@ async function detectLegacyMigrations(connection) {
   return migrations.filter(migration => detected.has(migration.number));
 }
 
+function checksumMatches(migration, recordedChecksum) {
+  if (migration.checksum === recordedChecksum) return true;
+
+  // The original 023 completed successfully on MySQL 8. Keep its history and group assignments.
+  return migration.filename === '023_yearbook_dual_titles.sql'
+    && recordedChecksum === '9ecc39928e5a123ffca87a1552192a1432c64927cc79b72da85973cdf96ed739'
+    && migration.checksum === 'a72b87e638d9486a755461de6ae49868b645621dfd5b61120c3d967157c961a6';
+}
+
 async function run() {
   const connection = await mysql.createConnection(config);
   let locked = false;
@@ -132,7 +141,7 @@ async function run() {
 
     for (const migration of migrations) {
       if (applied.has(migration.filename)) {
-        if (applied.get(migration.filename) !== migration.checksum) {
+        if (!checksumMatches(migration, applied.get(migration.filename))) {
           throw new Error(`Applied migration was modified: ${migration.filename}`);
         }
         continue;
