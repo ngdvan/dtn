@@ -81,6 +81,8 @@ async function detectLegacyMigrations(connection) {
   if (await schemaHas(connection, 'yearbook_terms', 'cover_stored_name') &&
       await schemaHas(connection, 'yearbook_groups', 'school_year') &&
       await schemaHas(connection, 'yearbook_people', 'school_year')) detected.add(22);
+  if (await schemaHas(connection, 'yearbook_people', 'secondary_role') &&
+      await schemaHas(connection, 'yearbook_groups', 'organization')) detected.add(23);
   return migrations.filter(migration => detected.has(migration.number));
 }
 

@@ -3,37 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#173b2d">
+  <meta name="theme-color" content="#f8f6ff">
   <title>Mẫu Kỷ yếu Đoàn Thanh niên Trường Điện - Điện tử</title>
-  <link rel="stylesheet" href="/ky-yeu-fonts.css?v=2.7.1">
-  <link rel="stylesheet" href="/ky-yeu.css?v=2.7.1">
-  <link rel="stylesheet" href="/ky-yeu-mau.css?v=2.7.1">
-  <link rel="stylesheet" href="/ky-yeu-groups.css?v=2.7.1">
+  <link rel="stylesheet" href="/ky-yeu-fonts.css?v=2.8.0">
+  <link rel="stylesheet" href="/ky-yeu.css?v=2.8.0">
+  <link rel="stylesheet" href="/ky-yeu-mau.css?v=2.8.0">
+  <link rel="stylesheet" href="/ky-yeu-groups.css?v=2.8.0">
 </head>
 <body>
   <header class="yb-header">
-    <a href="/ky-yeu-mau" class="yb-brand"><b>SEEE</b><span>Trường Điện - Điện tử<br><small>Đại học Bách khoa Hà Nội</small></span></a>
-    <h1>KỶ YẾU ĐOÀN THANH NIÊN <span>TRƯỜNG ĐIỆN - ĐIỆN TỬ</span></h1>
-    <a href="/ky-yeu" class="yb-home">Kỷ yếu thật</a>
+    <a href="/ky-yeu-mau" class="yb-brand">SEEE</a>
+    <h1>Kỷ yếu Đoàn Thanh niên <span>Trường Điện - Điện tử</span></h1>
+    <a href="/ky-yeu" class="yb-home" data-en="Yearbook">Kỷ yếu</a>
   </header>
   <main>
-    <div class="sample-notice"><b>BẢN TRÌNH BÀY MẪU</b><span>Thông tin và chân dung dưới đây chỉ dùng để minh họa bố cục, không phải dữ liệu nhân sự thật.</span></div>
-    <nav class="yb-timeline" aria-label="Các nhiệm kỳ mẫu">
-      <button>2018–2020</button><button>2020–2022</button><button>2022–2024</button><button class="active">2024–2026</button><button>2026–2028</button>
+    <p class="sample-notice" data-en="Sample layout with fictional people and portraits.">Bản trình bày mẫu với thông tin và chân dung minh họa.</p>
+    <div class="yb-browse sample-browse">
+      <span class="sample-term"><span data-en="Sample term">Nhiệm kỳ mẫu</span> <span class="sample-year-range">2024–2026</span></span>
+      <div class="yb-field">
+        <label for="sample-year" data-en="School year">Năm học</label>
+        <select id="sample-year"><option value="" data-en="Term overview">Toàn nhiệm kỳ</option><option>2024–2025</option><option>2025–2026</option></select>
+      </div>
+    </div>
+    <nav class="yb-shortcuts" aria-label="Nội dung nhiệm kỳ" data-en-label="In this term">
+      <a href="#yearbook-leadership" data-en="Leadership">Ban lãnh đạo</a>
+      <a href="#yearbook-groups" data-en="Rosters">Danh sách thành viên</a>
+      <a id="yearbook-association-link" href="#yearbook-association" data-en="Student Association">Hội Sinh viên</a>
     </nav>
-    <div class="yb-term-controls"><button disabled aria-label="Nhiệm kỳ trước">‹</button><select aria-label="Chọn nhiệm kỳ"><option>Nhiệm kỳ mẫu 2024 – 2026</option></select><button disabled aria-label="Nhiệm kỳ sau">›</button></div>
-    <div class="yb-term-controls yb-year-controls"><label for="sample-year" data-en="School year">Năm học</label><select id="sample-year"><option value="" data-en="Term overview">Toàn nhiệm kỳ</option><option>2024–2025</option><option>2025–2026</option></select></div>
     <section class="yb-book sample-book">
-      <article class="yb-page">
-        <div class="yb-ribbon">BAN THƯỜNG VỤ NHIỆM KỲ 2024 – 2026</div>
+      <article class="yb-page yb-overview yb-reveal">
+        <h2 class="yb-ribbon" data-en="Term 2024–2026">Nhiệm kỳ 2024–2026</h2>
         <div class="yb-cover sample-portrait sample-cover" role="img" aria-label="Vị trí ảnh tập thể hoặc sự kiện" data-en-label="Group or event photo placeholder"><span data-en="Group or event photo">Ảnh tập thể hoặc sự kiện</span></div>
         <div class="term-story">
-          <h3>Dấu ấn nhiệm kỳ</h3>
+          <h3 data-en="Term highlights">Dấu ấn nhiệm kỳ</h3>
           <p>Đây là vị trí dành cho lời giới thiệu tổng quan, các cột mốc nổi bật hoặc thông điệp chung của Ban Thường vụ trong nhiệm kỳ.</p>
         </div>
       </article>
-      <article class="yb-page right">
-        <h2 class="yb-heading" data-en="Standing Committee and Student Association leadership">Ban Thường vụ và lãnh đạo Hội Sinh viên</h2>
+      <article class="yb-page right yb-reveal">
+        <h2 id="yearbook-leadership" class="yb-heading" tabindex="-1" data-en="Youth Union">Đoàn Thanh niên</h2>
         <div class="yb-officers">
         <div class="yb-office" data-role="secretary">
           <div class="yb-portrait sample-portrait lead-portrait" role="img" aria-label="Vị trí ảnh chân dung Bí thư"><span>MA</span><small>Ảnh chân dung</small></div>
@@ -52,14 +59,29 @@
           <article class="yb-office"><div class="yb-portrait sample-portrait"><span>MP</span></div><span><small data-en="Standing Committee Member">Ủy viên Ban Thường vụ</small><h3>Phạm Minh Phúc</h3><small>Ủy viên · Học thuật</small></span></article>
           <article class="yb-office"><div class="yb-portrait sample-portrait"><span>TN</span></div><span><small data-en="Standing Committee Member">Ủy viên Ban Thường vụ</small><h3>Đỗ Thu Ngân</h3><small>Ủy viên · Tình nguyện</small></span></article>
           <article class="yb-office"><div class="yb-portrait sample-portrait"><span>KA</span></div><span><small data-en="Standing Committee Member">Ủy viên Ban Thường vụ</small><h3>Vũ Khánh An</h3><small>Ủy viên · Văn thể</small></span></article>
-        <article class="yb-office"><div class="yb-portrait sample-portrait"><span>ĐN</span></div><div><small data-en="Student Association President">Chủ tịch Hội Sinh viên</small><h3>Hoàng Đức Nam</h3><em data-en="Student Association President">Chủ tịch Hội Sinh viên</em><p>Điều phối hoạt động Hội, hỗ trợ học tập và xây dựng cộng đồng sinh viên SEEE năng động.</p></div></article>
+          <article id="sample-dual-office" class="yb-office">
+            <div class="yb-portrait sample-portrait" aria-hidden="true"><span>ĐN</span></div>
+            <div>
+              <small data-en="Standing Committee Member · Student Association President">Ủy viên Ban Thường vụ · Chủ tịch Hội Sinh viên</small>
+              <h3>Hoàng Đức Nam</h3>
+              <p data-en="Coordinates Student Association activities and supports the SEEE student community.">Điều phối hoạt động Hội và hỗ trợ cộng đồng sinh viên SEEE.</p>
+            </div>
+          </article>
         </div>
       </article>
     </section>
-    <section id="sample-groups" class="yb-groups" aria-label="Các ban chấp hành và ban thư ký mẫu"></section>
-    <div class="yb-page-controls"><button disabled>‹ <span>Trang trước</span></button><small>Nhiệm kỳ mẫu 2024 – 2026 · Trang 01–02</small><button disabled><span>Trang sau</span> ›</button></div>
+    <section id="yearbook-groups" class="yb-groups" tabindex="-1" aria-label="Các ban/nhóm và Hội Sinh viên" data-en-label="Groups and Student Association">
+      <div id="sample-youth-roster" class="yb-organization"></div>
+      <section id="yearbook-association" class="yb-organization" tabindex="-1" aria-labelledby="yearbook-association-title">
+        <div class="yb-group">
+          <h2 id="yearbook-association-title" data-en="Student Association">Hội Sinh viên</h2>
+          <div id="sample-association-officers" class="yb-officers"></div>
+        </div>
+        <div id="sample-association-roster"></div>
+      </section>
+    </section>
   </main>
-  <footer>Kỷ yếu Đoàn Thanh niên Trường Điện - Điện tử · Bản trình bày mẫu</footer>
-  <script src="/ky-yeu-mau.js?v=2.7.1"></script>
+  <footer>Kỷ yếu Đoàn Thanh niên Trường Điện - Điện tử · <span data-en="Sample layout">Bản trình bày mẫu</span></footer>
+  <script src="/ky-yeu-mau.js?v=2.8.0"></script>
 </body>
 </html>

@@ -1,1 +1,51 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173b2d"><title>Kỷ yếu Đoàn Thanh niên Trường Điện - Điện tử</title><link rel="stylesheet" href="/ky-yeu-fonts.css?v=2.7.1"><link rel="stylesheet" href="/ky-yeu.css?v=2.7.1"><link rel="stylesheet" href="/ky-yeu-groups.css?v=2.7.1"></head><body><header class="yb-header"><a href="/ky-yeu" class="yb-brand"><b>SEEE</b><span>Trường Điện - Điện tử<br><small>Đại học Bách khoa Hà Nội</small></span></a><h1>KỶ YẾU ĐOÀN THANH NIÊN <span>TRƯỜNG ĐIỆN - ĐIỆN TỬ</span></h1><a href="/" class="yb-home" data-en="Home">Trang chủ</a></header><main><nav id="yearbook-timeline" class="yb-timeline" aria-label="Các nhiệm kỳ" data-en-label="Terms"></nav><div class="yb-term-controls"><button id="previous-term" aria-label="Nhiệm kỳ trước" data-en-label="Previous term">‹</button><select id="term-select" aria-label="Chọn nhiệm kỳ" data-en-label="Select term"></select><button id="next-term" aria-label="Nhiệm kỳ sau" data-en-label="Next term">›</button></div><div class="yb-term-controls yb-year-controls"><label for="year-select" data-en="School year">Năm học</label><select id="year-select" disabled></select></div><section id="yearbook-book" class="yb-book"><div class="yb-empty" data-en="Opening the yearbook…">Đang mở kỷ yếu…</div></section><section id="yearbook-groups" class="yb-groups"></section><div class="yb-page-controls"><button id="previous-page" aria-label="Trang trước" data-en-label="Previous page">‹ <span data-en="Previous page">Trang trước</span></button><small id="page-number"></small><button id="next-page" aria-label="Trang sau" data-en-label="Next page"><span data-en="Next page">Trang sau</span> ›</button></div></main><footer>Kỷ yếu Đoàn Thanh niên Trường Điện - Điện tử · Từ 1956</footer><script src="/ky-yeu.js?v=2.7.1" defer></script></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f6ff">
+  <title>Kỷ yếu Đoàn Thanh niên Trường Điện - Điện tử</title>
+  <link rel="stylesheet" href="/ky-yeu-fonts.css?v=2.8.0">
+  <link rel="stylesheet" href="/ky-yeu.css?v=2.8.0">
+  <link rel="stylesheet" href="/ky-yeu-groups.css?v=2.8.0">
+  <script src="/ky-yeu.js?v=2.8.0" defer></script>
+</head>
+<body>
+  <header class="yb-header">
+    <a href="/ky-yeu" class="yb-brand">SEEE</a>
+    <h1>Kỷ yếu Đoàn Thanh niên <span>Trường Điện - Điện tử</span></h1>
+    <a href="/" class="yb-home" data-en="Home">Trang chủ</a>
+  </header>
+  <main>
+    <div id="yearbook-controls" class="yb-browse" hidden>
+      <nav class="yb-timeline-nav" aria-label="Các nhiệm kỳ" data-en-label="Terms">
+        <button id="timeline-previous" type="button" aria-label="Nhiệm kỳ trước" data-en-label="Previous term" disabled>←</button>
+        <div id="yearbook-timeline" class="yb-timeline"></div>
+        <button id="timeline-next" type="button" aria-label="Nhiệm kỳ sau" data-en-label="Next term" disabled>→</button>
+      </nav>
+      <div class="yb-term-select yb-field">
+        <label for="term-select" data-en="Term">Nhiệm kỳ</label>
+        <select id="term-select"></select>
+      </div>
+      <div class="yb-field">
+        <label for="year-select" data-en="School year">Năm học</label>
+        <select id="year-select" disabled></select>
+      </div>
+    </div>
+    <nav id="yearbook-shortcuts" class="yb-shortcuts" aria-label="Nội dung nhiệm kỳ" data-en-label="In this term" hidden>
+      <a href="#yearbook-leadership" data-en="Leadership">Ban lãnh đạo</a>
+      <a id="yearbook-roster-link" href="#yearbook-groups" data-en="Rosters">Danh sách thành viên</a>
+      <a id="yearbook-association-link" href="#yearbook-association" data-en="Student Association">Hội Sinh viên</a>
+    </nav>
+    <section id="yearbook-book" class="yb-book">
+      <p class="yb-empty" role="status" data-en="Opening the yearbook…">Đang mở kỷ yếu…</p>
+    </section>
+    <section id="yearbook-groups" class="yb-groups" tabindex="-1" aria-label="Các ban/nhóm và Hội Sinh viên" data-en-label="Groups and Student Association" hidden></section>
+    <nav id="yearbook-pagination" class="yb-pagination" aria-label="Chuyển nhiệm kỳ" data-en-label="Browse terms" hidden>
+      <button id="previous-term" type="button"><span aria-hidden="true">←</span> <span data-en="Previous term">Nhiệm kỳ trước</span></button>
+      <button id="next-term" type="button"><span data-en="Next term">Nhiệm kỳ sau</span> <span aria-hidden="true">→</span></button>
+    </nav>
+  </main>
+  <footer>Kỷ yếu Đoàn Thanh niên Trường Điện - Điện tử · <span data-en="Since 1956">Từ 1956</span></footer>
+</body>
+</html>

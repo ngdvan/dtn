@@ -1,6 +1,30 @@
-.sample-notice{display:flex;justify-content:center;align-items:center;gap:14px;margin:0 auto 18px;padding:10px 16px;max-width:900px;border:1px solid #b17a29;border-radius:8px;background:#fff4d4;color:#5e4219;font-family:var(--yb-sans)}.sample-notice b{white-space:nowrap;color:#772b27}.sample-book{min-height:690px}.sample-portrait{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#d6c6a6,#aab8a9);color:#fff;text-shadow:0 1px 3px #173b2d;font-family:var(--yb-serif)}.sample-portrait span{display:grid;place-items:center;width:56%;aspect-ratio:1;border:2px solid #f7e5af;border-radius:50%;background:#174735cc;font-size:clamp(18px,3vw,46px)}.sample-portrait small{margin-top:12px;font:12px var(--yb-sans);text-transform:uppercase;letter-spacing:.08em}.yb-deputy .sample-portrait span,.yb-member .sample-portrait span,.yb-president .sample-portrait span{width:64%;font-size:18px}.yb-member .sample-portrait span{font-size:12px}.yb-person blockquote{margin:22px 0 0;padding:12px 18px;border-left:3px solid var(--gold);background:#eadbb8;color:var(--wine);font-style:italic}.term-story{margin-top:28px;padding:16px 20px;border:1px solid #c8ac6a;background:#f9efd7}.term-story h3{margin:0 0 7px;color:var(--green)}.term-story p{margin:0;line-height:1.5}@media(max-width:700px){.sample-notice{align-items:flex-start;flex-direction:column;gap:4px}.sample-book{min-height:0}}
+.sample-notice {
+  margin: 0 0 12px;
+  color: var(--yb-muted);
+}
 
-.sample-cover{aspect-ratio:16/9}
-.sample-cover span{font-size:clamp(17px,2vw,28px);text-align:center}
-.yb-office .lead-portrait{min-height:0;width:100%}
-.yb-office .lead-portrait small{display:none}
+.sample-browse { justify-content: space-between; }
+.sample-year-range { white-space: nowrap; }
+.sample-term { color: var(--yb-accent); font-weight: 700; }
+
+.sample-portrait {
+  display: grid;
+  place-items: center;
+  color: var(--yb-accent);
+  background: var(--yb-iris);
+  font-weight: 700;
+}
+
+.sample-portrait small { display: none; }
+
+.sample-cover {
+  background: radial-gradient(ellipse at top left, var(--yb-iris), transparent 75%), var(--yb-mint);
+  padding: 16px;
+  text-align: center;
+  font: 600 clamp(1.05rem, 2vw, 1.5rem)/1.25 var(--yb-serif);
+}
+
+.term-story { margin-top: 22px; }
+.term-story h3 { margin: 0 0 6px; font-family: var(--yb-serif); }
+.term-story p { margin: 0; }
+.yb-office blockquote { margin: 12px 0 0; color: var(--yb-accent); font-style: italic; }
