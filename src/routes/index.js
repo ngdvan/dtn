@@ -10,6 +10,7 @@ const { createYearbookRoutes } = require('./yearbook');
 
 function registerRoutes(app, context) {
   app.use(createSystemRoutes(context));
+  app.use(require('./checkin')(context));
   app.use(createActivityRoutes(context));
   app.use(createTaskRoutes(context));
   app.use(createUserRoutes(context));

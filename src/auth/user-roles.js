@@ -1,6 +1,6 @@
 'use strict';
 
-const allowedRoles = new Set(['admin','leader','vice_leader','member','ky-yeu-admin']);
+const allowedRoles = new Set(['admin','leader','vice_leader','member','ky-yeu-admin','checkin-admin','checkin-operator']);
 
 async function loadUserRoles(db,user) {
   if (!user?.id) return user;
