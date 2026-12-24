@@ -4,7 +4,7 @@ const localLabel = (en,vi) => lang==='vi'?vi:en;
 const attendanceTime = value => value.slice(0,10).split('-').reverse().join('/')+' · '+value.slice(11);
 const methodLabel = m => m==='qr'?localLabel('QR scan','Quét QR'):localLabel('Manual','Nhập thủ công');
 function attendanceRoles(roles) {
-  return [['checkin-admin','Manage events and attendance'],['checkin-operator','Record attendance']]
+  return [['checkin-admin','Create and manage own events']]
     .map(([role,label])=>`<label class="choice-card"><input type="checkbox" name="roles" value="${role}" ${roles.includes(role)?'checked':''}><span><strong>${role}</strong><small>${t(label)}</small></span></label>`).join('');
 }
 
@@ -39,8 +39,25 @@ async function attendancePage(page) {
       ${attendanceSummary(e)}${e.notes?`<p>${esc(e.notes)}</p>`:''}
       <div class="tools"><button class="btn primary" data-history="${e.id}">${L('Participants','Danh sách tham dự')}</button>
       <a class="btn" href="${attendanceBase}/${e.id}/history?format=xlsx&lang=${lang}">${L('Export Excel','Xuất Excel')}</a>
-      <button class="btn" data-edit="${e.id}">${L('Edit','Chỉnh sửa')}</button></div></section>`).join('')||
+      <button class="btn" data-edit="${e.id}">${L('Edit','Chỉnh sửa')}</button>
+      <button class="btn" data-delete-event="${e.id}">${L('Delete event','Xóa sự kiện')}</button></div></section>`).join('')||
       `<div class="empty">${L('No events found','Không tìm thấy sự kiện')}</div>`;
+    $$('[data-delete-event]',root).forEach(button=>button.onclick=async()=>{
+      const event=events.find(e=>e.id===Number(button.dataset.deleteEvent));
+      const warning=L('Permanently delete this event and all its attendance records? This cannot be undone.',
+        'Xóa vĩnh viễn sự kiện này và toàn bộ lịch sử điểm danh? Không thể hoàn tác.');
+      if(!confirm('#'+event.id+' · '+event.name+'\n\n'+warning)) return;
+      button.disabled=true;
+      try {
+        await api(attendanceBase+'/'+event.id,{method:'DELETE'});
+        events.splice(events.indexOf(event),1);
+        if(root.isConnected) draw();
+        toast(L('Event deleted','Đã xóa sự kiện'));
+      } catch(err) {
+        button.disabled=false;
+        toast(err.message);
+      }
+    });
     $$('[data-edit]',root).forEach(b=>b.onclick=()=>eventEditor(events.find(e=>e.id===Number(b.dataset.edit))));
     $$('[data-history]',root).forEach(b=>b.onclick=()=>showHistory(root,events.find(e=>e.id===Number(b.dataset.history))).catch(err=>toast(err.message)));
   }
@@ -48,8 +65,12 @@ async function attendancePage(page) {
   draw();
 }
 
-function eventEditor(e={}) {
+async function eventEditor(e={}) {
   const L=localLabel;
+  let accounts;
+  try {
+    accounts=await api(attendanceBase+(e.id?'/'+e.id:'')+'/operators');
+  } catch(err) { return toast(err.message); }
   openModal(`<h2>${e.id?L('Edit event','Chỉnh sửa sự kiện'):L('Create event','Tạo sự kiện')}</h2>
     <form class="form" id="event-editor">
     <label>${L('Event name','Tên sự kiện')} *<input required maxlength="255" name="name" value="${esc(e.name)}"></label>
@@ -59,13 +80,38 @@ function eventEditor(e={}) {
     <label>${L('Notes','Ghi chú')}<textarea name="notes" maxlength="10000">${esc(e.notes)}</textarea></label>
     <label>${L('Status','Trạng thái')}<select name="status"><option value="active">${L('Active','Hoạt động')}</option>
     <option value="stopped" ${e.status==='stopped'?'selected':''}>${L('Stopped','Dừng')}</option></select></label>
+    <fieldset class="choice-field"><legend>${L('Check-in operators','Người phụ trách điểm danh')}</legend>
+      <input type="search" id="operator-search" placeholder="${L('Search by name or email','Tìm theo tên hoặc email')}">
+      <div class="operator-list">${accounts.map(a=>`<label class="choice-card">
+        <input type="checkbox" name="operator" value="${a.id}" ${a.assigned?'checked':''}>
+        <span><strong>${esc(a.name)}</strong><small>${esc(a.email)}</small></span></label>`).join('')}</div>
+      <small id="operator-summary" aria-live="polite"></small>
+    </fieldset>
     <output></output><button class="btn primary">${L('Save','Lưu')}</button></form>`);
+  function filterOperators() {
+    const query=$('#operator-search').value.trim().toLowerCase();
+    const cards=$$('.operator-list label');
+    let matches=0;
+    for(const card of cards) {
+      const visible=card.textContent.toLowerCase().includes(query);
+      card.classList.toggle('hidden',!visible);
+      if(visible) matches++;
+    }
+    const count=$$('.operator-list input:checked').length;
+    $('#operator-summary').textContent=(matches?'':L('No matches. ','Không có kết quả. '))+L('Selected','Đã chọn')+' · '+count;
+  }
+  $('#operator-search').oninput=filterOperators;
+  $('.operator-list').onchange=filterOperators;
+  filterOperators();
   $('#event-editor').onsubmit=async ev=>{
     ev.preventDefault();
     const form=ev.target;
     $('button',form).disabled=true;
     try {
-      await api(attendanceBase+(e.id?'/'+e.id:''),{method:e.id?'PUT':'POST',body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+      const data=new FormData(form);
+      const operator_ids=data.getAll('operator').map(Number);
+      data.delete('operator');
+      await api(attendanceBase+(e.id?'/'+e.id:''),{method:e.id?'PUT':'POST',body:JSON.stringify({...Object.fromEntries(data),operator_ids})});
       $('#modal').close();
       route();
     } catch(err) { $('output',form).textContent=err.message; $('button',form).disabled=false; }
@@ -81,13 +127,14 @@ async function showHistory(root,e) {
     <option value="qr">${methodLabel('qr')}</option><option value="manual">${methodLabel('manual')}</option></select>
     <a class="btn primary" href="${url}?format=xlsx&lang=${lang}">${L('Export all','Xuất tất cả')}</a></div>
     <section class="panel scroll"><table><thead><tr><th>ID</th><th>${L('Student ID','Mã số sinh viên')}</th>
-    <th>${L('Time','Ngày giờ')} (UTC+7)</th><th>${L('Method','Hình thức')}</th></tr></thead><tbody></tbody></table></section>`;
+    <th>${L('Time','Ngày giờ')} (UTC+7)</th><th>${L('Method','Hình thức')}</th><th>${L('Recorded by','Người điểm danh')}</th></tr></thead><tbody></tbody></table></section>`;
   $('button',root).onclick=route;
   function renderRows() {
     const method=$('select',root).value;
     $('tbody',root).innerHTML=rows.filter(r=>(!method||method===r.method)&&r.student_id.includes($('input',root).value.trim()))
-      .map(r=>`<tr><td>${r.id}</td><td>${esc(r.student_id)}</td><td>${r.recorded_at}</td><td>${methodLabel(r.method)}</td></tr>`).join('')||
-      `<tr><td colspan="4">${L('No records','Không có dữ liệu')}</td></tr>`;
+      .map(r=>`<tr><td>${r.id}</td><td>${esc(r.student_id)}</td><td>${r.recorded_at}</td><td>${methodLabel(r.method)}</td>
+        <td>${r.operator_email?`${esc(r.operator_name)}<br><small class="muted">${esc(r.operator_email)}</small>`:L('Unavailable','Không có thông tin')}</td></tr>`).join('')||
+      `<tr><td colspan="5">${L('No records','Không có dữ liệu')}</td></tr>`;
   }
   $('input',root).oninput=$('select',root).onchange=renderRows;
   renderRows();
@@ -98,10 +145,18 @@ window.addEventListener('pagehide',()=>stopAttendanceCamera());
 
 function attendanceScanner(root,events) {
   const L=localLabel;
+  if(!events.length) {
+    const message=userHasRole(state.user,'admin')||userHasRole(state.user,'checkin-admin')
+      ? L('No active events available for check-in.','Không có sự kiện đang hoạt động để điểm danh.')
+      : L('You have no active events assigned for check-in.','Bạn chưa được phân công điểm danh cho sự kiện nào.');
+    root.innerHTML=`<header class="page-head"><h1>${t('Check-in')}</h1></header>
+      <section class="panel scanner"><p class="muted">${message}</p></section>`;
+    return;
+  }
   root.innerHTML=`<header class="page-head"><h1>${t('Check-in')}</h1></header>
     <section class="panel scanner form">
     <label>${L('Select event','Chọn sự kiện')}<select id="scan-event">
-    <option value="">${events.length?L('Select event','Chọn sự kiện'):L('No active events','Không có sự kiện đang hoạt động')}</option>
+    <option value="">${L('Select event','Chọn sự kiện')}</option>
     ${events.map(e=>`<option value="${e.id}">#${e.id} · ${esc(e.name)} · ${attendanceTime(e.event_at)}</option>`).join('')}</select></label>
     <div id="scan-summary"></div>
     <div class="tools hidden" id="scan-method"><button class="btn">${methodLabel('qr')}</button><button class="btn">${methodLabel('manual')}</button></div>

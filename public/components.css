@@ -108,7 +108,10 @@ dialog{max-height:calc(100vh - 28px);overflow-y:auto}
 .attendance .scanner{width:100%;max-width:580px;margin:auto}
 .attendance video{display:block;width:100%;max-height:46vh;background:#142b24;border-radius:14px}
 .attendance .scroll{overflow:auto}
-.attendance table{width:100%;white-space:nowrap}
+.attendance table{width:100%;white-space:nowrap;border-collapse:collapse}
+.attendance table th,.attendance table td{border:1px solid #bdcac4;text-align:center;vertical-align:middle;padding:12px 16px}
+.attendance .btn[data-delete-event]{color:#a12e27;border-color:#e6bcb6}
+.attendance .btn[data-delete-event]:hover{background:#fff1ef}
 .attendance .warn{color:#a04513;font-weight:700}
 .attendance .status{background:#e4f3e9;color:#23573d;padding:5px 10px;border-radius:20px;font-size:13px}
 .attendance .paused{background:#eee;color:#555}
@@ -120,3 +123,11 @@ dialog{max-height:calc(100vh - 28px);overflow-y:auto}
 .activity-menu[open] summary::after{transform:rotate(45deg)}
 .sidebar .activity-menu summary:hover,.sidebar .activity-menu:has(.active) summary{color:var(--green);background:#f1f5f2}
 .sidebar nav .activity-menu a{margin:3px 0 0 21px;padding:10px 6px 10px 16px;font-size:13px}
+
+#event-editor .operator-list{display:grid;gap:6px;max-height:180px;overflow:auto;margin:8px 0}
+#event-editor .operator-list span{min-width:0;overflow-wrap:anywhere}
+#event-editor .operator-list small{display:block}
+#event-editor .operator-list .hidden{display:none!important}
+#event-editor .operator-list input[type=checkbox],.choice-card input[value="checkin-admin"]{position:static;opacity:1;pointer-events:auto;width:17px;height:17px;accent-color:var(--green)}
+#event-editor .operator-list strong{font-size:13px}
+#event-editor .operator-list small{font-size:12px}

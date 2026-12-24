@@ -57,6 +57,12 @@ The current implementation supports a coordinating team plus multiple supporting
 
 ## Current Release and Notifications
 
+Release v2.10.1 (build 2026-12-24.7) shows the recording account’s current name and email for QR and manual attendance in participant history and Excel exports. Missing or deleted accounts are marked unavailable. Existing history permissions apply. No additional migration, dependency or notification changes.
+
+Release v2.10.0 (build 2026-12-24.6) introduces event-specific operator assignments. Run npm run migrate (026_checkin_operators.sql) before restarting. System admins manage every event and alone grant checkin-admin. Delegates create and manage only their own events, including assignments, history, export and deletion. All active accounts see Checkin. Active events are available to system admins, current checkin-admin creators and explicitly assigned accounts. The old global checkin-operator grant is retired and confers no access. Assign operators on existing events after upgrading. Events and attendance history are preserved. Events without a creator remain under system admin control. No notification changes.
+
+Release v2.9.4 (build 2026-12-24.5) centers and borders participant table headers and cells. System admins and checkin-admin can permanently delete an event and all its attendance records together after a warning. Operators cannot delete events. No migration, dependency or notification changes.
+
 Release v2.9.3 (build 2026-12-24.4) groups committee activities, check-in events and the scanner under Activities in the sidebar. The scanner moved to /checkin. Old /check-in bookmarks redirect to the new URL. Role visibility and access rules are unchanged. No new migrations or notification changes.
 
 Release v2.9.2 (build 2026-12-24.3) saves repeat attendance for the same event immediately with an inline warning. Each student counts once toward capacity. First submissions retain ID confirmation. A continuously visible QR code is ignored until cleared or replaced. No additional migration, permission or notification changes.

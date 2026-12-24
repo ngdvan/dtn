@@ -85,6 +85,7 @@ async function detectLegacyMigrations(connection) {
       await schemaHas(connection, 'yearbook_groups', 'organization')) detected.add(23);
   if (await schemaHas(connection, 'checkin_events') && await schemaHas(connection, 'checkin_participants')) detected.add(24);
   if (await schemaHas(connection, 'checkin_participants', 'legacy_direction')) detected.add(25);
+  if (await schemaHas(connection, 'checkin_operators')) detected.add(26);
   return migrations.filter(migration => detected.has(migration.number));
 }
 
